@@ -4,11 +4,34 @@ import "@fontsource-variable/geist-mono";
 import "./curriculo.css";
 import { MARK_PATH } from "../brand";
 import { PROJECTS } from "../projects";
+import { THUMB_DIR, THUMB_IDS } from "../thumbs";
 
-// Currículo digital: mesma identidade do site; @media print gera o PDF A4 (2 páginas).
-import { PDF, CONTACT, EXP, FEATURED, METHOD, TOOLS, SKILLS, EDU, CLIENTS } from "../profile";
+// Currículo digital: mesma identidade do site; @media print gera o PDF A4.
+import { PDF, CONTACT, EXP, METHOD, TOOLS, SKILLS, EDU, CLIENTS } from "../profile";
 
-const title = (p) => p.title.split(/\||—/)[0].trim();
+const ORDER = ["Clipes", "Filmes", "Documentário", "Reportagem", "Institucional", "Motion design", "Reality Show", "Bastidores"];
+const groups = [...new Set([...ORDER, ...PROJECTS.map((p) => p.cat)])]
+  .map((category) => [category, PROJECTS.filter((p) => p.cat === category)])
+  .filter(([, projects]) => projects.length);
+const thumb = (p) => THUMB_IDS.has(p.id) ? `${THUMB_DIR}/${p.id}.webp` : p.thumb || p.img;
+const overrides = {
+  6: ["O Oráculo"], 7: ["O Nome (Reunion 45 Anos)", "Prisma Brasil"], 8: ["Making of: O Melhor de Mim"], 14: ["O Peso das Palavras"],
+  15: ["Making of: Cicatrizes", "Califórnia Dreams"], 16: ["Cicatrizes", "Califórnia Dreams"], 18: ["Bárbara"], 26: ["Dia Mundial dos Desbravadores", "União Noroeste Brasileira"],
+  38: ["Portal de Visitação", "Associação Sul de Rondônia"],
+};
+function credit(p) {
+  if (overrides[p.id]) return overrides[p.id];
+  const [name, ...rest] = p.title.split(/\s*[|—]\s*/);
+  return [name, rest.join(" · ")];
+}
+function ProjectCard({ p }) {
+  const [title, by] = credit(p);
+  const href = p.url ? p.url.replace("/embed/", "/watch?v=") : (p.video ? `https://alex-ascencio-portfolio.vercel.app${p.video}` : "https://alex-ascencio-portfolio.vercel.app/#arquivo");
+  return <a className="cv-card" href={href} target="_blank" rel="noreferrer">
+    <span className="cv-thumb"><img src={thumb(p)} alt="" /><i>{p.q}</i></span>
+    <span className="cv-card-t"><b>{title}</b><small>{[by, p.id === 40 || p.id === 41 ? "Edição" : "", p.date.slice(0, 4)].filter(Boolean).join(" · ")}</small></span>
+  </a>;
+}
 
 function Mark({ className }) { return <svg className={className} viewBox="0 0 262 151" aria-hidden="true"><path d={MARK_PATH} fill="currentColor" /></svg>; }
 function H({ n, children }) { return <h2 className="cv-h"><b>{n}</b>{children}</h2>; }
@@ -67,35 +90,28 @@ function Curriculo() {
             </div>
           </div>
         </section>
-        {/* ── página 2 ── */}
+        {/* ── acervo e demais informações ── */}
         <section className="cv-page cv-page-2">
-          <div className="cv-block">
-            <H n="06">Projetos em destaque</H>
-            <div className="cv-proj">
-              {FEATURED.map(([id, by, kind]) => {
-                const p = PROJECTS.find((x) => x.id === id);
-                return (
-                  <a key={id} className="cv-card" href={p.url ? p.url.replace("/embed/", "/watch?v=") : "https://alex-ascencio-portfolio.vercel.app/#arquivo"} target="_blank" rel="noreferrer">
-                    <span className="cv-thumb"><img src={`/media/cv/img/${id}.jpg`} alt="" /><i>{p.q}</i></span>
-                    <span className="cv-card-t"><b>{title(p)}</b><small>{[by, kind, p.date.slice(0, 4)].filter(Boolean).join(" · ")}</small></span>
-                  </a>
-                );
-              })}
-            </div>
-          </div>
           <div className="cv-cols">
             <div className="cv-block">
-              <H n="07">Formação</H>
+              <H n="06">Formação</H>
               <ol className="cv-edu">{EDU.map(([t, o, y]) => <li key={t}><div><b>{t}</b><span>{o}</span></div><span className="cv-y">{y}</span></li>)}</ol>
             </div>
             <div className="cv-block">
-              <H n="08">Clientes & parceiros</H>
+              <H n="07">Clientes & parceiros</H>
               <div className="cv-clients">{CLIENTS.map((c) => <span key={c}>{c}</span>)}</div>
             </div>
           </div>
           <div className="cv-block">
-            <H n="09">Como eu trabalho</H>
+            <H n="08">Como eu trabalho</H>
             <div className="cv-method">{METHOD.map(([t, d], i) => <div key={t}><span>0{i + 1}</span><b>{t}</b><p>{d}</p></div>)}</div>
+          </div>
+          <div className="cv-block cv-catalog">
+            <H n="09">Projetos por categoria</H>
+            {groups.map(([category, projects]) => <section className="cv-group" key={category}>
+              <h3>{category} <span>{projects.length}</span></h3>
+              <div className="cv-proj">{projects.map((p) => <ProjectCard key={p.id} p={p} />)}</div>
+            </section>)}
           </div>
           <footer className="cv-foot">
             <Mark className="cv-foot-mark" />

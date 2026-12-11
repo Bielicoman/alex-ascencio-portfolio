@@ -26,7 +26,7 @@ const WHATS = "5515997569880";
 const PHONE = "+55 15 99756-9880";
 const EMAIL = "ascencioalexgabriel@gmail.com";
 const IG = "https://instagram.com/alexascencioai";
-const LI = "https://www.linkedin.com/in/ascencioalexgabriel/";
+const LI = "https://www.linkedin.com/in/alexascencio/";
 const ORG = { UNoB: "União Noroeste Brasileira" };
 // miniatura local otimizada (/media/<id>.webp); vídeo novo sem arquivo local usa a do YouTube (campo thumb)
 const thumb = (p) => THUMB_IDS.has(p.id) ? `${THUMB_DIR}/${p.id}.webp` : p.thumb || `/media/${p.id}.webp`; // 1280x720 padronizadas (src/thumbs.js)
@@ -1040,7 +1040,7 @@ function Contact() {
   const channels = [
     [I.Whatsapp, "WhatsApp", PHONE, `https://wa.me/${WHATS}`],
     [I.Instagram, "Instagram", "@alexascencioai", IG],
-    [I.Linkedin, "LinkedIn", "in/ascencioalexgabriel", LI],
+    [I.Linkedin, "LinkedIn", "in/alexascencio", LI],
   ];
   return (
     <section id="contato" className="contact" data-theme="light">

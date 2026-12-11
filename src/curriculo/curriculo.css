@@ -118,3 +118,25 @@ em { font-style: normal; font-weight: 300; color: var(--red-hi); }
   .cv-proj { grid-template-columns: repeat(4, 1fr); }
   .cv-cols { grid-template-columns: 1.15fr 1fr; gap: 10mm; }
 }
+
+/* Acervo com grupos e capas de tamanho constante. */
+.cv-catalog { scroll-margin-top: 80px; }
+.cv-group + .cv-group { margin-top: 26px; }
+.cv-group h3 { display: flex; align-items: center; gap: 9px; margin: 0 0 10px; color: var(--ink); font-size: 14px; font-weight: 620; }
+.cv-group h3 span { color: var(--mute); font: 500 10px var(--mono); }
+.cv-proj { align-items: start; row-gap: 18px; }
+.cv-card { min-width: 0; }
+.cv-card-t { overflow-wrap: anywhere; }
+.cv-thumb { display: block; }
+@page catalogo { size: A4; margin: 12mm 14mm; background: #101013; }
+@media print {
+  .cv-page-2 { page: catalogo; width: auto; min-width: 0; height: auto; padding: 0; background: transparent; }
+  .cv-page-2 .cv-block:not(.cv-catalog), .cv-cols, .cv-foot { break-inside: avoid; }
+  .cv-group h3, .cv-catalog .cv-h { break-after: avoid; }
+  .cv-group + .cv-group { margin-top: 14px; }
+  .cv-group h3 { margin-bottom: 6px; }
+  .cv-proj { column-gap: 10px; row-gap: 10px; }
+  .cv-card { break-inside: avoid; gap: 5px; }
+  .cv-card-t b { font-size: 11.5px; line-height: 1.2; }
+  .cv-card-t small { font-size: 9.5px; line-height: 1.22; }
+}

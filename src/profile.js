@@ -1,11 +1,11 @@
 // Dados do Alex (fonte única): currículo digital e assistente EDITH leem daqui.
-export const PDF = "/media/cv/2026-09-24_alexascencio_curriculo_v02.pdf";
+export const PDF = "/media/cv/2026-12-11_alexascencio_curriculo_v03.pdf";
 export const CONTACT = [
   ["Telefone", "+55 15 99756-9880", "https://wa.me/5515997569880"],
   ["E-mail", "ascencioalexgabriel@gmail.com", "mailto:ascencioalexgabriel@gmail.com"],
   ["Portfólio", "alex-ascencio-portfolio.vercel.app", "https://alex-ascencio-portfolio.vercel.app"],
   ["Instagram", "@alexascencioai", "https://instagram.com/alexascencioai"],
-  ["LinkedIn", "in/ascencioalexgabriel", "https://www.linkedin.com/in/ascencioalexgabriel/"],
+  ["LinkedIn", "in/alexascencio", "https://www.linkedin.com/in/alexascencio/"],
   ["Local", "São Paulo, Brasil · atendimento remoto e global", null],
 ];
 export const EXP = [
@@ -33,15 +33,15 @@ export const TOOLS = [
 ];
 export const SKILLS = ["Edição cinematográfica", "Transmissão ao vivo", "Color grading", "Operação de câmera", "Direção e roteiro", "Motion / VFX", "Fluxos com IA generativa"];
 export const EDU = [
-  ["Bacharelado em Rádio e TV", "UNASP · Engenheiro Coelho", "2023 — em curso"],
+  ["Bacharelado em Rádio e TV", "UNASP · Engenheiro Coelho", "2023 — 2026 (prev.)"],
   ["Editor Pro — edição profissional em Premiere Pro", "Formação técnica", "2022 — 2023"],
   ["Introdução à Tecnologia da Informação", "SENAI · EAD", "2021"],
   ["Fotografia autoral", "Curso com Ale Borges", "2020"],
 ];
-export const CLIENTS = ["União Noroeste Brasileira", "Novo Tempo", "Feliz7Play", "Prisma Brasil", "UNASP", "Communion", "Gabriella Stehling", "Quarteto Elo", "Kati Carvalho", "Willian Krusty", "Dilson Castro", "MAB", "Califórnia Dreams", "Alice Rasec", "Dunamis Studio"];
+export const CLIENTS = ["União Noroeste Brasileira", "Novo Tempo", "Feliz7Play", "Prisma Brasil", "UNASP", "Communion", "Gabriella Stehling", "Quarteto Elo", "Kati Carvalho", "Willian Krusty", "Dilson Castro", "MAB", "Califórnia Dreams", "Alice Rasec", "Dunamis Studio", "Grupo Versos", "Géssica Purcino"];
 export const SOCIAL = {
   instagram: "https://instagram.com/alexascencioai",
-  linkedin: "https://www.linkedin.com/in/ascencioalexgabriel/",
+  linkedin: "https://www.linkedin.com/in/alexascencio/",
   whatsapp: "https://wa.me/5515997569880",
   email: "mailto:ascencioalexgabriel@gmail.com",
   portfolio: "https://alex-ascencio-portfolio.vercel.app",
