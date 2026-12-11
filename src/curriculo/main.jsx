@@ -26,7 +26,7 @@ function credit(p) {
 }
 function ProjectCard({ p }) {
   const [title, by] = credit(p);
-  const href = p.url ? p.url.replace("/embed/", "/watch?v=") : (p.video ? `https://alex-ascencio-portfolio.vercel.app${p.video}` : "https://alex-ascencio-portfolio.vercel.app/#arquivo");
+  const href = p.url ? p.url.replace("/embed/", "/watch?v=") + (p.start ? `&t=${p.start}s` : "") : (p.video ? `https://alex-ascencio-portfolio.vercel.app${p.video}` : "https://alex-ascencio-portfolio.vercel.app/#arquivo");
   return <a className="cv-card" href={href} target="_blank" rel="noreferrer">
     <span className="cv-thumb"><img src={thumb(p)} alt="" /><i>{p.q}</i></span>
     <span className="cv-card-t"><b>{title}</b><small>{[by, p.id === 40 || p.id === 41 ? "Edição" : "", p.date.slice(0, 4)].filter(Boolean).join(" · ")}</small></span>
