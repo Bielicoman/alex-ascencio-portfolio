@@ -1,5 +1,5 @@
 // Dados do Alex (fonte única): currículo digital e assistente EDITH leem daqui.
-export const PDF = "/media/cv/2026-12-11_alexascencio_curriculo_v03.pdf";
+export const PDF = "/media/cv/2026-12-23_alexascencio_curriculo_v04.pdf";
 export const CONTACT = [
   ["Telefone", "+55 15 99756-9880", "https://wa.me/5515997569880"],
   ["E-mail", "ascencioalexgabriel@gmail.com", "mailto:ascencioalexgabriel@gmail.com"],
@@ -33,7 +33,7 @@ export const TOOLS = [
 ];
 export const SKILLS = ["Edição cinematográfica", "Transmissão ao vivo", "Color grading", "Operação de câmera", "Direção e roteiro", "Motion / VFX", "Fluxos com IA generativa"];
 export const EDU = [
-  ["Bacharelado em Rádio e TV", "UNASP · Engenheiro Coelho", "2023 — 2026 (prev.)"],
+  ["Bacharelado em Rádio e TV", "UNASP · Engenheiro Coelho", "2023 — 2026"],
   ["Editor Pro — edição profissional em Premiere Pro", "Formação técnica", "2022 — 2023"],
   ["Introdução à Tecnologia da Informação", "SENAI · EAD", "2021"],
   ["Fotografia autoral", "Curso com Ale Borges", "2020"],
